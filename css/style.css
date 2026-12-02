@@ -1,0 +1,385 @@
+:root {
+  --color-text: #1f2328;
+  --color-muted: #59636e;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #d0d7de;
+  --color-accent: #0b5cad;
+
+  /* 状態の色。文字色と背景色の組で、どれも白背景上で十分なコントラストを確保する */
+  --ok-fg: #116329;
+  --ok-bg: #dafbe1;
+  --near-fg: #7a4500;
+  --near-bg: #fff1c2;
+  --near-border: #d4a72c;
+  --overdue-fg: #a40e26;
+  --overdue-bg: #ffe3e6;
+  --done-fg: #4b535d;
+  --done-bg: #e8eaed;
+  /* 対象外は状態色を使わない（期限の色分けの対象から外したことを示す） */
+  --not-applicable-fg: var(--color-muted);
+  --not-applicable-bg: var(--color-surface);
+
+  --color-surface-muted: #fbfcfd;
+  /*
+   * 免責と区分の注意文（.category__warning）で共用する注意喚起の配色。
+   * 使う箇所がさらに増えたら --caution-* など用途の名前に改める
+   */
+  --disclaimer-bg: #fff8e1;
+  --disclaimer-border: #d4a72c; /* 期限間近の色と同じ値だが、連動させない */
+
+  --radius: 10px;
+  --status-stripe-width: 6px;
+  /* カード見出しのチェックボックス。期限欄などはこの幅＋間隔だけ字下げして名称の位置にそろえる */
+  --check-size: 1.25rem;
+  --check-gap: 10px;
+  --check-indent: calc(var(--check-size) + var(--check-gap));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* ---- ヘッダーと免責 ---- */
+
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 24px 0 16px;
+}
+
+.lead {
+  margin: 0 0 16px;
+  color: var(--color-muted);
+}
+
+.disclaimer {
+  border: 2px solid var(--disclaimer-border);
+  background: var(--disclaimer-bg);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+
+.disclaimer h2 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+.disclaimer p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* ---- 入力 ---- */
+
+.inputs {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 24px 0 16px;
+}
+
+.inputs h2 {
+  margin: 0 0 12px;
+}
+
+.inputs__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  min-width: 12em;
+}
+
+.button-secondary {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.inputs__privacy,
+.inputs__today {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+/* ---- JavaScript 無効時の案内・凡例 ---- */
+
+.noscript {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  color: var(--overdue-fg);
+  background: var(--overdue-bg);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+/* ---- 状態バッジ ---- */
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--ok { color: var(--ok-fg); background: var(--ok-bg); }
+.badge--near { color: var(--near-fg); background: var(--near-bg); }
+.badge--overdue { color: var(--overdue-fg); background: var(--overdue-bg); }
+.badge--done { color: var(--done-fg); background: var(--done-bg); }
+/* 対象外は点線の枠で「済」と区別する */
+.badge--not-applicable {
+  color: var(--not-applicable-fg);
+  background: var(--not-applicable-bg);
+  border: 1px dashed var(--not-applicable-fg);
+}
+
+/* ---- 区分とカード ---- */
+
+.category__title {
+  margin: 32px 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.category__note {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* 区分内の注意文（状態によって出すもの。js/procedures.js の categoryWarning） */
+.category__warning {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border: 1px solid var(--disclaimer-border);
+  border-radius: var(--radius);
+  background: var(--disclaimer-bg);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card__header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+}
+
+.card__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--check-gap);
+  cursor: pointer;
+}
+
+.card__check input {
+  width: var(--check-size);
+  height: var(--check-size);
+  margin: 0.3rem 0 0;
+  flex-shrink: 0;
+}
+
+.card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.card__formal-name {
+  margin: 0 0 0 var(--check-indent);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.card__deadline {
+  margin: 8px 0 0 var(--check-indent);
+}
+
+.card__rule,
+.card__pending {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.card__pending {
+  color: var(--color-muted);
+}
+
+.card__date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 4px 0 0;
+}
+
+.card__date {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.card__body {
+  padding: 4px 16px 12px;
+  font-size: 0.95rem;
+}
+
+.card__body p {
+  margin: 0;
+}
+
+.card__subheading {
+  margin: 12px 0 2px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.card__list {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+/* 状態ごとにカード左端へ色帯を付け、一覧で一目で分かるようにする */
+.card--ok { border-left: var(--status-stripe-width) solid var(--ok-fg); }
+.card--near { border-left: var(--status-stripe-width) solid var(--near-border); }
+.card--overdue { border-left: var(--status-stripe-width) solid var(--overdue-fg); }
+
+/*
+ * 済んだ手続き: 淡色化し、名称に取り消し線。
+ * 対象外も兼ねる場合は、カード全体を淡色化せず対象外側の部分的な淡色化に任せる
+ * （二重に薄くならず、対象外の解除ボタンも読みやすいままにするため）。
+ */
+.card--done:not(.card--not-applicable) {
+  opacity: 0.6;
+}
+
+.card--done .card__title {
+  text-decoration: line-through;
+}
+
+/*
+ * 対象外の手続き: 状態の色帯は付けず、期限ルールと本文だけを淡色化する。
+ * 名称・「対象外」のラベル・解除ボタンは読みやすさを保つため淡色化しない。
+ */
+.card--not-applicable .card__rule,
+.card--not-applicable .card__formal-name,
+.card--not-applicable .card__body {
+  opacity: 0.6;
+}
+
+.card__not-applicable-toggle {
+  margin: 8px 0 0 var(--check-indent);
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* ---- 公式リンク集・フッター ---- */
+
+.official-links {
+  margin: 40px 0 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.official-links h2 {
+  margin: 0 0 8px;
+}
+
+.official-links p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 24px 0 32px;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  .inputs__form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field input {
+    min-width: 0;
+    width: 100%;
+  }
+}

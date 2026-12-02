@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="会社員から個人事業主（フリーランス）へ転向するときの行政手続きを、退職予定日と開業予定日から逆算した期限つきチェックリストで確認できます。">
+  <title>フリー転向 手続き期限チェッカー</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>フリー転向 手続き期限チェッカー</h1>
+      <p class="lead">退職予定日と開業予定日から、フリーランス転向に必要な手続きの期限を逆算します。</p>
+
+      <!-- 免責は上部（要約）とフッター（全文）の2か所を必ず同時に更新する -->
+      <aside class="disclaimer disclaimer--summary" aria-labelledby="disclaimer-summary-title">
+        <h2 id="disclaimer-summary-title">このサイトについて</h2>
+        <p>
+          一般的な手続き情報の整理であり、個別の税務・法務・社会保険の助言ではありません。
+          期限や要件は制度改正や個々の事情で変わるため、必ず公式情報を確認し、必要に応じて専門家にご相談ください。
+          本サイトの情報を利用したことにより生じたいかなる損害についても、運営者は責任を負いません。
+          <a href="#disclaimer-full">全文はページ下部</a>
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="inputs" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">予定日を入力</h2>
+      <!--
+        入力欄の id は「<期限計算の起点>-date」（起点は js/state.js の DATE_KEYS）。
+        min / max は js/state.js の MIN_YEAR / MAX_YEAR に合わせる。
+        カード内の「◯◯を入力すると…」の案内は、この label の文言をそのまま使う。
+      -->
+      <form class="inputs__form" novalidate>
+        <div class="field">
+          <label for="retirement-date">退職予定日</label>
+          <input type="date" id="retirement-date" min="1900-01-01" max="9998-12-31">
+        </div>
+        <div class="field">
+          <label for="opening-date">開業予定日</label>
+          <input type="date" id="opening-date" min="1900-01-01" max="9998-12-31">
+        </div>
+        <button type="button" id="reset-button" class="button-secondary">入力とチェックをすべて消す</button>
+      </form>
+      <p class="inputs__privacy">入力した日付とチェック状態は、このブラウザの中（localStorage）にだけ保存されます。サーバーには一切送信しません。</p>
+      <p id="today-line" class="inputs__today"></p>
+    </section>
+
+    <!-- 凡例の文言は js/format.js の STATUS_LABELS から生成する -->
+    <section id="legend" class="legend" aria-label="状態の色分け"></section>
+
+    <noscript>
+      <p class="noscript">手続きの一覧と期限の計算には JavaScript が必要です。ブラウザの設定で JavaScript を有効にしてください。</p>
+    </noscript>
+
+    <!-- 税務署の土日繰り下げ・祝日の注記は js/procedures.js の区分 tax の note に置き、区分見出しの下に出す -->
+    <div id="procedure-list"></div>
+
+    <section class="official-links" aria-labelledby="official-links-title">
+      <h2 id="official-links-title">公式情報で確認する</h2>
+      <p>リンクの付いた手続き名は、その手続きの公式ページを開きます。リンクの無い手続き名は、各サイトのトップページから検索・確認してください。国民健康保険・国民年金の窓口や住民税の納期は、お住まいの市区町村の案内も確認してください。</p>
+      <ul id="official-link-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- 免責の全文。上部の要約版と同時に更新する -->
+      <section id="disclaimer-full" class="disclaimer" aria-labelledby="disclaimer-full-title">
+        <h2 id="disclaimer-full-title">このサイトについて</h2>
+        <p>
+          本サイトは、会社員から個人事業主（フリーランス）へ転向する際の一般的な手続き情報を整理したものであり、個別具体的な税務・法務・社会保険に関する助言ではありません。
+          手続きの期限や要件は、制度の改正や個々の事情によって変わることがあります。
+          実際の手続きにあたっては、国税庁・日本年金機構・お住まいの市区町村などの公式情報を必ず確認し、必要に応じて税理士・社会保険労務士などの専門家にご相談ください。
+          本サイトの情報を利用したことにより生じたいかなる損害についても、運営者は責任を負いません。
+        </p>
+      </section>
+    </div>
+  </footer>
+
+  <!-- 読み込み順に依存あり: dates → state → format（state を参照）→ procedures → app -->
+  <script src="js/dates.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/procedures.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
