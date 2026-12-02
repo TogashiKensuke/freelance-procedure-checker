@@ -20,6 +20,7 @@ localStorage にだけ保存され、外部には送信しません。
 | `js/format.js` | 日付・残り日数・状態の表示 |
 | `js/procedures.js` | 手続きデータ（文言・期限ルール・公式リンク・区分ごとの注記） |
 | `js/app.js` | 画面の描画と localStorage への読み書き |
+| `robots.txt` / `sitemap.xml` | 検索エンジン向けの案内とサイトマップ |
 | `test/*.test.js` | 日付計算・状態・表示・手続きデータの簡易テスト |
 
 `js/app.js` 以外はブラウザ（グローバル変数）と Node（`require`）の両方で読み込めます。
